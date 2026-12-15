@@ -43,8 +43,10 @@ Tras iniciar sesión, el menú lateral ofrece estas opciones:
 
 Los falleros disponen además del **Portal Fallero El Cano**, una aplicación de
 autoservicio que trabaja sobre los mismos datos: cada fallero entra con su nº
-de fallero y su DNI, actualiza sus datos y, si es mayor de edad, gestiona su
-familia. Lo que hace desde el portal se ve al momento en Secretaría. Su
+de fallero y su DNI la primera vez (y desde entonces con la contraseña propia
+que elige), actualiza sus datos y, si es mayor de edad, gestiona su familia.
+Secretaría puede restablecer esa contraseña desde la ficha del fallero (ver
+[Censo](censo.md)). Lo que hace desde el portal se ve al momento en Secretaría. Su
 documentación funcional está en
 [portal-fallero](https://github.com/emilioxiri/secretaria-el-cano-documentacion/blob/main/portal-fallero/index.md).
 
