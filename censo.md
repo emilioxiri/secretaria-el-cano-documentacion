@@ -24,6 +24,11 @@ en todo momento la composición de la comisión.
 - **Pulsera**: identificador de la pulsera de acceso, si la tiene.
 - **Código JCF**: código del fallero en el censo oficial de la Junta Central
   Fallera, cuando está vinculado (ver [Censo JCF](censo-jcf.md)).
+- **Contraseña del portal**: contraseña propia que el fallero elige en el
+  Portal Fallero tras su primer acceso con el DNI. Se guarda cifrada en el
+  registro de contraseñas del portal, junto con la fecha en que la eligió;
+  Secretaría nunca la ve ni la fija. Mientras el fallero no tenga contraseña
+  propia, entra al portal con su DNI y el portal le obliga a elegir una.
 
 ## 3. Funcionalidades
 
@@ -41,7 +46,12 @@ Pantalla **Ver Falleros** (menú lateral):
     con el que el fallero entra en el Portal Fallero, solo lectura—, código JCF,
     fecha de nacimiento, fecha de baja, comisiones, cuota, IBAN y pulsera, más
     la sección **Familia** (cabeza y miembros) con la opción **Asignar / Mover
-    familia**.
+    familia**, y la sección **Acceso al Portal Fallero**, que indica cómo entra
+    el fallero al portal ("Entra al portal con su DNI. En su próximo acceso el
+    portal le pedirá elegir una contraseña propia." o "Usa una contraseña
+    propia desde el {fecha}.") y, en el segundo caso, permite **restablecer la
+    contraseña del portal** tras marcar la casilla "Confirmo que quiero
+    restablecer la contraseña del portal de este fallero".
   - **Histórico**: años, cargos, comisiones y recompensas del fallero.
   - **Recompensas**: asignar una recompensa a un año de su histórico.
   - **Editar**: abre el **Formulario fallero** en modo edición.
@@ -101,6 +111,16 @@ Pantalla **Formulario fallero** (menú lateral):
   falleros activos.
 - **RN-09 — Identificadores no editables.** El identificador del censo y el
   código de Censo JCF no pueden modificarse desde el formulario.
+- **RN-10 — Secretaría no conoce la contraseña del portal.** La contraseña
+  propia del Portal Fallero la elige únicamente el fallero desde el portal.
+  Secretaría solo ve si el fallero entra con su DNI o con una contraseña
+  propia (y desde qué fecha); no puede verla ni asignarla.
+- **RN-11 — Restablecer devuelve el acceso al DNI.** Restablecer la contraseña
+  del portal borra la contraseña propia del fallero: vuelve a entrar al portal
+  con su nº de fallero y su DNI, y en ese acceso el portal le obliga a elegir
+  una contraseña nueva. El botón **🔑 Restablecer contraseña del portal** solo
+  aparece si el fallero tiene contraseña propia y permanece deshabilitado hasta
+  marcar la casilla de confirmación. Sus datos del censo no se modifican.
 
 ## 5. Casos de uso
 
@@ -166,6 +186,23 @@ Pantalla **Formulario fallero** (menú lateral):
 - **Errores / alternativas**: si el fallero no tiene histórico o el catálogo de
   recompensas está vacío, la pantalla lo indica y no permite asignar.
 
+### CU-06 — Restablecer la contraseña del portal
+
+- **Actor**: secretario/a.
+- **Precondición**: el fallero ha elegido una contraseña propia en el Portal
+  Fallero (por ejemplo, la ha olvidado y pide ayuda a secretaría).
+- **Pasos**: **Ver Falleros** → seleccionar al fallero → **Datos completos** →
+  sección **Acceso al Portal Fallero** → marcar "Confirmo que quiero
+  restablecer la contraseña del portal de este fallero" → pulsar
+  **🔑 Restablecer contraseña del portal**.
+- **Resultado**: mensaje "Contraseña restablecida. El fallero vuelve a entrar
+  con su DNI y tendrá que elegir una contraseña nueva." (RN-11).
+- **Errores / alternativas**: si el fallero ya entraba con su DNI, la sección
+  solo muestra ese estado y no ofrece el botón; si al pulsarlo ya no tenía
+  contraseña propia, se informa "El fallero ya entraba con su DNI: no había
+  nada que restablecer."; ante un fallo de la base de datos se muestra "Error
+  al restablecer la contraseña del portal: …" y no cambia nada.
+
 ## 6. Relación con otros dominios
 
 - [Familias](familias.md) — desde la ficha del fallero se consulta y asigna su
@@ -179,3 +216,7 @@ Pantalla **Formulario fallero** (menú lateral):
 - [Censo JCF](censo-jcf.md) — los datos del censo pueden actualizarse desde el
   censo oficial de la JCF, y el volcado da de baja a los falleros activos que
   ya no figuran en él.
+- [Portal Fallero](https://github.com/emilioxiri/secretaria-el-cano-documentacion/blob/main/portal-fallero/index.md)
+  — el fallero entra al portal con su nº de fallero y su DNI hasta que elige
+  una contraseña propia; desde la ficha del fallero se consulta cómo entra y
+  se restablece esa contraseña (RN-10, RN-11).
